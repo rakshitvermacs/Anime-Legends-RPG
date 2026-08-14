@@ -1,0 +1,27 @@
+{
+  "name": "anime-legends-rise-of-heroes",
+  "version": "1.0.0",
+  "description": "Anime Legends: Rise of Heroes — a 2D anime-style turn-based RPG battle game with a Node.js/Express backend and JSON database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "rpg",
+    "anime",
+    "game",
+    "turn-based",
+    "express",
+    "javascript",
+    "portfolio-project"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

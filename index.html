@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Anime Legends: Rise of Heroes</title>
+<meta name="description" content="A 2D anime-style turn-based RPG battle game — build a hero, fight enemies, level up, and rise through the ranks." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== ANIMATED BACKDROP ===================== -->
+<div class="starfield" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<section id="screen-loading" class="screen active">
+  <div class="loading-wrap">
+    <h1 class="brand-title">ANIME <span>LEGENDS</span></h1>
+    <p class="brand-sub">Rise of Heroes</p>
+    <div class="loading-bar-track">
+      <div id="loading-bar-fill" class="loading-bar-fill"></div>
+    </div>
+    <p id="loading-label" class="loading-label">Summoning the realm…</p>
+  </div>
+</section>
+
+<!-- ===================== HOME SCREEN ===================== -->
+<section id="screen-home" class="screen">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark">⚔</span>
+      <span class="brand-name">Anime Legends</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-mute" class="icon-btn" title="Toggle music">🔊</button>
+    </div>
+  </header>
+
+  <div class="hero-stage">
+    <div class="hero-glow"></div>
+    <h1 class="home-title">ANIME <span>LEGENDS</span></h1>
+    <p class="home-subtitle">RISE OF HEROES</p>
+    <p class="home-tagline">Forge your legend. Master the elements. Fell the Demon King.</p>
+
+    <div class="home-menu">
+      <button class="menu-btn menu-btn-primary" data-nav="screen-character-select">
+        <span class="menu-btn-icon">🗡</span> New Adventure
+      </button>
+      <button class="menu-btn" data-action="continue">
+        <span class="menu-btn-icon">📜</span> Continue Journey
+      </button>
+      <button class="menu-btn" data-nav="screen-leaderboard">
+        <span class="menu-btn-icon">🏆</span> Leaderboard
+      </button>
+      <button class="menu-btn" data-action="daily-reward">
+        <span class="menu-btn-icon">🎁</span> Daily Reward
+      </button>
+    </div>
+
+    <p class="home-hint">No hero saved yet? Start a New Adventure to create one.</p>
+  </div>
+
+  <footer class="home-footer">
+    <span>v1.0.0</span>
+    <span>·</span>
+    <span>Built with Node.js + Express</span>
+  </footer>
+</section>
+
+<!-- ===================== CHARACTER SELECT SCREEN ===================== -->
+<section id="screen-character-select" class="screen">
+  <header class="subbar">
+    <button class="back-btn" data-nav="screen-home">← Back</button>
+    <h2>Choose Your Hero</h2>
+    <span class="subbar-spacer"></span>
+  </header>
+
+  <div class="char-select-wrap">
+    <div id="character-grid" class="character-grid"></div>
+
+    <aside class="char-detail-panel">
+      <div id="char-detail-empty" class="char-detail-empty">Select a hero to view their stats and skills.</div>
+      <div id="char-detail" class="char-detail hidden">
+        <div class="char-detail-icon" id="char-detail-icon">🔥</div>
+        <h3 id="char-detail-name">—</h3>
+        <p id="char-detail-class" class="char-detail-class">—</p>
+        <p id="char-detail-desc" class="char-detail-desc">—</p>
+
+        <div class="stat-bars" id="char-detail-stats"></div>
+
+        <div class="skill-list" id="char-detail-skills"></div>
+
+        <label class="name-input-label" for="hero-name-input">Hero Name</label>
+        <input id="hero-name-input" class="name-input" type="text" maxlength="16" placeholder="Enter your hero's name" />
+
+        <button id="btn-confirm-character" class="menu-btn menu-btn-primary" disabled>
+          Begin the Legend ⚔
+        </button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== STAGE SELECT / MAP SCREEN ===================== -->
+<section id="screen-map" class="screen">
+  <header class="subbar">
+    <button class="back-btn" data-nav="screen-home">← Home</button>
+    <h2>World Map</h2>
+    <span class="subbar-spacer"></span>
+  </header>
+
+  <div class="map-wrap">
+    <div class="map-player-card" id="map-player-card"></div>
+    <div id="stage-list" class="stage-list"></div>
+  </div>
+</section>
+
+<!-- ===================== BATTLE ARENA SCREEN ===================== -->
+<section id="screen-battle" class="screen">
+  <div class="battle-bg" aria-hidden="true"></div>
+
+  <header class="battle-topbar">
+    <button class="back-btn small" data-action="flee-battle">← Flee</button>
+    <div class="battle-stage-label" id="battle-stage-label">Stage 1</div>
+    <div class="battle-turn-label" id="battle-turn-label">Your Turn</div>
+  </header>
+
+  <div class="battle-field">
+    <!-- Enemy side -->
+    <div class="combatant enemy-side">
+      <div class="combatant-name-row">
+        <span id="enemy-name" class="combatant-name">Goblin Warrior</span>
+        <span id="enemy-level" class="combatant-level">Lv.1</span>
+      </div>
+      <div class="hp-bar-track">
+        <div id="enemy-hp-fill" class="hp-bar-fill enemy-fill"></div>
+      </div>
+      <div class="hp-numbers"><span id="enemy-hp-text">100/100</span></div>
+      <div class="sprite-wrap enemy-sprite-wrap">
+        <div id="enemy-sprite" class="sprite enemy-sprite">👹</div>
+        <div id="enemy-fx" class="fx-layer"></div>
+      </div>
+    </div>
+
+    <div class="vs-divider"><span>VS</span></div>
+
+    <!-- Player side -->
+    <div class="combatant player-side">
+      <div class="sprite-wrap player-sprite-wrap">
+        <div id="player-fx" class="fx-layer"></div>
+        <div id="player-sprite" class="sprite player-sprite">🔥</div>
+      </div>
+      <div class="combatant-name-row">
+        <span id="player-name" class="combatant-name">Hero</span>
+        <span id="player-level" class="combatant-level">Lv.1</span>
+      </div>
+      <div class="hp-bar-track">
+        <div id="player-hp-fill" class="hp-bar-fill player-fill"></div>
+      </div>
+      <div class="hp-numbers"><span id="player-hp-text">100/100</span></div>
+      <div class="mp-bar-track">
+        <div id="player-mp-fill" class="mp-bar-fill"></div>
+      </div>
+      <div class="mp-label">Ultimate Charge</div>
+    </div>
+  </div>
+
+  <div id="battle-log" class="battle-log" aria-live="polite">
+    <p>A wild enemy appears!</p>
+  </div>
+
+  <div class="battle-actions">
+    <button class="action-btn action-attack" data-battle-action="attack">
+      <span class="action-icon">⚔</span> Attack
+    </button>
+    <button class="action-btn action-skill" data-battle-action="skill">
+      <span class="action-icon">✨</span> Skill
+    </button>
+    <button class="action-btn action-ultimate" data-battle-action="ultimate" id="btn-ultimate" disabled>
+      <span class="action-icon">💥</span> Ultimate
+    </button>
+    <button class="action-btn action-item" data-battle-action="item">
+      <span class="action-icon">🧪</span> Potion (<span id="potion-count">3</span>)
+    </button>
+  </div>
+</section>
+
+<!-- ===================== VICTORY / DEFEAT OVERLAY ===================== -->
+<div id="battle-result-overlay" class="overlay hidden">
+  <div class="result-card">
+    <h2 id="result-title" class="result-title">VICTORY!</h2>
+    <div id="result-rewards" class="result-rewards"></div>
+    <div id="result-achievements" class="result-achievements"></div>
+    <div class="result-actions">
+      <button id="btn-result-continue" class="menu-btn menu-btn-primary">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== INVENTORY SCREEN ===================== -->
+<section id="screen-inventory" class="screen">
+  <header class="subbar">
+    <button class="back-btn" data-nav="screen-home">← Home</button>
+    <h2>Inventory & Shop</h2>
+    <span class="subbar-spacer" id="inventory-coins">🪙 0</span>
+  </header>
+
+  <div class="inventory-wrap">
+    <div class="inv-section">
+      <h3>Your Items</h3>
+      <div id="inventory-items" class="item-grid"></div>
+    </div>
+    <div class="inv-section">
+      <h3>Shop</h3>
+      <div id="shop-items" class="item-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROFILE SCREEN ===================== -->
+<section id="screen-profile" class="screen">
+  <header class="subbar">
+    <button class="back-btn" data-nav="screen-home">← Home</button>
+    <h2>Hero Profile</h2>
+    <span class="subbar-spacer"></span>
+  </header>
+
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-icon" id="profile-icon">🔥</div>
+      <h3 id="profile-name">Hero</h3>
+      <p id="profile-class" class="profile-class">Warrior</p>
+
+      <div class="profile-level-row">
+        <span id="profile-level">Level 1</span>
+        <div class="xp-bar-track"><div id="profile-xp-fill" class="xp-bar-fill"></div></div>
+        <span id="profile-xp-text">0/100 XP</span>
+      </div>
+
+      <div class="profile-stats-grid" id="profile-stats-grid"></div>
+
+      <div class="profile-record">
+        <span id="profile-wins">Wins: 0</span>
+        <span id="profile-losses">Losses: 0</span>
+        <span id="profile-coins">🪙 0</span>
+      </div>
+
+      <div class="profile-actions">
+        <button id="btn-save-progress" class="menu-btn menu-btn-primary">💾 Save Progress</button>
+        <button id="btn-reset-progress" class="menu-btn menu-btn-danger">Reset Progress</button>
+      </div>
+    </div>
+
+    <div class="achievements-card">
+      <h3>Achievements</h3>
+      <div id="achievements-list" class="achievements-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LEADERBOARD SCREEN ===================== -->
+<section id="screen-leaderboard" class="screen">
+  <header class="subbar">
+    <button class="back-btn" data-nav="screen-home">← Home</button>
+    <h2>Leaderboard</h2>
+    <span class="subbar-spacer"></span>
+  </header>
+
+  <div class="leaderboard-wrap">
+    <table class="leaderboard-table">
+      <thead>
+        <tr><th>#</th><th>Hero</th><th>Class</th><th>Lvl</th><th>Wins</th><th>Stage</th></tr>
+      </thead>
+      <tbody id="leaderboard-body"></tbody>
+    </table>
+    <p id="leaderboard-empty" class="leaderboard-empty hidden">No heroes on the board yet — be the first legend!</p>
+  </div>
+</section>
+
+<!-- ===================== IN-GAME NAV (persistent bottom bar) ===================== -->
+<nav id="game-nav" class="game-nav hidden">
+  <button data-nav="screen-map" class="nav-btn">🗺 Map</button>
+  <button data-nav="screen-inventory" class="nav-btn">🎒 Inventory</button>
+  <button data-nav="screen-profile" class="nav-btn">👤 Profile</button>
+  <button data-nav="screen-leaderboard" class="nav-btn">🏆 Ranks</button>
+  <button data-nav="screen-home" class="nav-btn">🏠 Home</button>
+</nav>
+
+<!-- ===================== TOAST / NOTIFICATION ===================== -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===================== DAILY REWARD MODAL ===================== -->
+<div id="daily-reward-overlay" class="overlay hidden">
+  <div class="result-card">
+    <h2 class="result-title">🎁 Daily Reward</h2>
+    <p id="daily-reward-text" class="daily-reward-text">Come back tomorrow for more!</p>
+    <div class="result-actions">
+      <button id="btn-close-daily" class="menu-btn menu-btn-primary">Claim</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

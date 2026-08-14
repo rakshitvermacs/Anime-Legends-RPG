@@ -1,0 +1,38 @@
+{
+  "players": [
+    {
+      "id": "hero_msspug6s_tqpi7j",
+      "name": "RAKSVER",
+      "className": "Warrior",
+      "characterId": "flame_warrior",
+      "level": 1,
+      "xp": 96,
+      "xpToNext": 100,
+      "coins": 198,
+      "stage": 3,
+      "stats": {
+        "hp": 33,
+        "maxHp": 100,
+        "attack": 20,
+        "defense": 10,
+        "speed": 12
+      },
+      "inventory": {
+        "potions": 2,
+        "elixirs": 1
+      },
+      "unlockedSkills": [
+        "basic_skill"
+      ],
+      "achievements": [
+        "first_blood",
+        "ultimate_user"
+      ],
+      "lastDailyReward": null,
+      "wins": 2,
+      "losses": 0,
+      "createdAt": "2026-08-14T08:59:39.508Z",
+      "updatedAt": "2026-08-14T09:00:08.803Z"
+    }
+  ]
+}
